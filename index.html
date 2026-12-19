@@ -33,6 +33,15 @@ body{height:100vh;height:100dvh}
 .pill{padding:7px 10px;font-size:12px;white-space:nowrap}
 .wrap{overflow-y:auto;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
 #grid{min-height:420px}
+.cell{overflow:hidden}
+#grid.six{gap:2px}
+#grid.six .cell{gap:2px;padding-top:3px}
+#grid.six .top{min-height:19px;padding:2px 4px;margin-top:-3px;margin-bottom:0}
+#grid.six .dn{font-size:12px}
+#grid.six .c{width:22px;height:22px;font-size:11px}
+#grid.six .cell.one .c{width:30px;height:30px;font-size:14px}
+#grid.six .cell.one .sh{margin-top:2px}
+#grid.six .mp{font-size:9.5px;line-height:1.35}
 header{padding:12px 14px 8px;display:flex;align-items:center;gap:6px}
 .nav{width:40px;height:40px;border:0;border-radius:12px;background:var(--card);color:var(--ink);font-size:20px}
 .title{flex:1;border:0;background:none;color:var(--ink);font-size:24px;font-weight:800;letter-spacing:-.5px;text-align:center}
@@ -131,7 +140,7 @@ const FIREBASE_CONFIG = {
 };
 /* ========================================================================== */
 
-const VER = "v9";
+const VER = "v10";
 /* 공휴일 (2026~2027, 대체공휴일 포함) */
 const HOL = {
  "2026-01-01":"신정",
@@ -198,7 +207,7 @@ function render(){
   $("#title").innerHTML = `${Y}년 ${M+1}월<small>${Y}.${pad(M+1)}</small>`.replace(/<small>.*<\/small>/,"");
   const first = new Date(Y,M,1).getDay(), days = new Date(Y,M+1,0).getDate();
   const rows = Math.ceil((first+days)/7);
-  const g = $("#grid"); g.style.gridTemplateRows = `repeat(${rows},1fr)`;
+  const g = $("#grid"); g.style.gridTemplateRows = `repeat(${rows},minmax(0,1fr))`; g.className = rows>=6 ? "six" : "";
   const t = new Date(); let h = "";
   for (let i=0;i<rows*7;i++){
     const dt = new Date(Y,M,1-first+i), y=dt.getFullYear(), m=dt.getMonth(), d=dt.getDate();
